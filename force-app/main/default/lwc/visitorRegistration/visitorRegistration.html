@@ -1,0 +1,147 @@
+
+<template>
+    <lightning-card title="Visitor Registration" icon-name="standard:contact">
+
+        <div class="slds-p-around_medium">
+
+            <template if:false={hasRegisteredVisitor}>
+
+                <lightning-input
+                    label="Visitor Name"
+                    name="visitorName"
+                    type="text"
+                    value={visitorName}
+                    required
+                    onchange={handleChange}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Phone Number"
+                    name="phone"
+                    type="tel"
+                    value={phone}
+                    required
+                    onchange={handleChange}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Email"
+                    name="email"
+                    type="email"
+                    value={email}
+                    required
+                    onchange={handleChange}>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Purpose"
+                    name="purpose"
+                    value={purpose}
+                    options={purposeOptions}
+                    required
+                    onchange={handleChange}>
+                </lightning-combobox>
+
+                <!-- INTERVIEWER ASSIGNMENT -->
+                <lightning-combobox
+                    label="Assign Interviewer"
+                    name="assignedInterviewerId"
+                    value={assignedInterviewerId}
+                    options={interviewerOptions}
+                    placeholder="Select an interviewer"
+                    required
+                    onchange={handleChange}>
+                </lightning-combobox>
+
+                <lightning-input
+                    label="Assigned Interviewer Name"
+                    value={personToVisit}
+                    readonly>
+                </lightning-input>
+
+                <lightning-input
+                    label="Interviewer Email"
+                    value={hostEmail}
+                    type="email"
+                    readonly>
+                </lightning-input>
+
+                <div class="slds-m-top_medium">
+
+                    <lightning-button
+                        label="Register Visitor"
+                        variant="brand"
+                        onclick={handleRegister}
+                        disabled={isLoading}>
+                    </lightning-button>
+
+                    <template if:true={isLoading}>
+                        <lightning-spinner
+                            alternative-text="Registering visitor"
+                            size="small">
+                        </lightning-spinner>
+                    </template>
+
+                </div>
+
+            </template>
+
+            <template if:true={hasRegisteredVisitor}>
+
+                <div class="slds-align_absolute-center slds-text-align_center slds-m-bottom_medium">
+
+                    <div>
+                        <h2 class="slds-text-heading_medium">
+                            Registration Complete
+                        </h2>
+
+                        <p class="slds-m-top_x-small">
+                            {registeredVisitorName}
+                        </p>
+
+                        <img
+                            src={qrImageUrl}
+                            alt="Visitor QR pass"
+                            class="qr-image slds-m-top_medium"
+                        />
+
+                        <p class="slds-text-body_small slds-m-top_small">
+                            Show this QR pass at reception.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="slds-m-top_medium">
+
+                    <lightning-file-upload
+                        label="Upload Visitor Photo"
+                        name="visitorPhoto"
+                        record-id={visitorId}
+                        accept=".jpg,.jpeg,.png"
+                        onuploadfinished={handleUploadFinished}>
+                    </lightning-file-upload>
+
+                    <p class="slds-text-body_small slds-m-top_x-small">
+                        The image will be stored in Salesforce Files
+                        and linked to this visitor.
+                    </p>
+
+                </div>
+
+                <div class="slds-m-top_large">
+
+                    <lightning-button
+                        label="Register Another Visitor"
+                        variant="brand"
+                        onclick={handleNewRegistration}>
+                    </lightning-button>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

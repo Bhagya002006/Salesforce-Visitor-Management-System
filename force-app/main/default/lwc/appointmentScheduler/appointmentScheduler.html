@@ -1,0 +1,47 @@
+
+<template>
+    <lightning-card
+        title="Appointment Scheduler"
+        icon-name="standard:event">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Select Registered Visitor"
+                placeholder="Choose a visitor"
+                options={visitorOptions}
+                value={selectedVisitorId}
+                onchange={handleVisitorChange}
+                required>
+            </lightning-combobox>
+
+            <lightning-input
+                class="slds-m-top_medium"
+                type="datetime"
+                label="Appointment Date and Time"
+                value={appointmentDateTime}
+                onchange={handleDateTimeChange}
+                required>
+            </lightning-input>
+
+            <div class="slds-m-top_large">
+
+                <lightning-button
+                    label="Schedule Appointment"
+                    variant="brand"
+                    onclick={handleSchedule}
+                    disabled={isLoading}>
+                </lightning-button>
+
+                <template if:true={isLoading}>
+                    <lightning-spinner
+                        alternative-text="Scheduling appointment"
+                        size="small">
+                    </lightning-spinner>
+                </template>
+
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

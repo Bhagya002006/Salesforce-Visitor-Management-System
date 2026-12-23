@@ -1,0 +1,100 @@
+.stat-card {
+    border: 1px solid #dddbda;
+    border-radius: 0.35rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    min-height: 6rem;
+    background: #ffffff;
+}
+
+.stat-label {
+    color: #5c5c5c;
+    font-size: 0.8rem;
+}
+
+.stat-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-top: 0.35rem;
+}
+
+
+/* ANALYTICS SUMMARY CARDS */
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    min-height: 105px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #16325c;
+}
+
+/* GRAPH SECTIONS */
+.chart-section {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.chart-row {
+    margin-bottom: 22px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333333;
+}
+
+/* GRAPH BACKGROUND */
+.bar-background {
+    width: 100%;
+    height: 17px;
+    background: #eeeeee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* PURPOSE GRAPH */
+.purpose-bar {
+    height: 100%;
+    background: #2196f3;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* STATUS GRAPH */
+.status-bar {
+    height: 100%;
+    background: #16a085;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 600px) {
+    .chart-section {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+}

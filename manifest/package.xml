@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Visitor__c.QR_Code_Token__c</members>
+        <members>Visitor__c.Appointment_Date_Time__c</members>
+        <members>Visitor__c.Appointment_Status__c</members>
+        <name>CustomField</name>
+    </types>
+    <version>68.0</version>
+</Package>

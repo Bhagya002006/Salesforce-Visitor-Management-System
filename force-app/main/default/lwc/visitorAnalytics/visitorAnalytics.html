@@ -1,0 +1,162 @@
+
+<template>
+    <lightning-card title="Visitor Analytics" icon-name="standard:dashboard">
+        <div class="slds-p-around_medium">
+
+            <template if:true={analytics}>
+
+                <!-- SUMMARY CARDS -->
+                <div class="slds-grid slds-wrap slds-gutters">
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <article class="stat-card">
+                            <p class="stat-label">Total Visitors</p>
+                            <p class="stat-value">{analytics.totalVisitors}</p>
+                        </article>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <article class="stat-card">
+                            <p class="stat-label">Registered</p>
+                            <p class="stat-value">{analytics.registeredVisitors}</p>
+                        </article>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size-1-of-3">
+                        <article class="stat-card">
+                            <p class="stat-label">Checked In</p>
+                            <p class="stat-value">{analytics.checkedInVisitors}</p>
+                        </article>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size-1-of-3">
+                        <article class="stat-card">
+                            <p class="stat-label">Checked Out</p>
+                            <p class="stat-value">{analytics.checkedOutVisitors}</p>
+                        </article>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size-1-of-3">
+                        <article class="stat-card">
+                            <p class="stat-label">Visitors Today</p>
+                            <p class="stat-value">{analytics.visitorsToday}</p>
+                        </article>
+                    </div>
+
+                </div>
+
+                <!-- VISITORS BY PURPOSE GRAPH -->
+                <div class="chart-section slds-m-top_large">
+
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                        Visitors by Purpose
+                    </h2>
+
+                    <template if:true={purposeRows.length}>
+                        <template for:each={purposeRows} for:item="row">
+
+                            <div key={row.key} class="chart-row">
+
+                                <div class="chart-label">
+                                    <span>{row.purpose}</span>
+                                    <span>{row.count}</span>
+                                </div>
+
+                                <div class="bar-background">
+                                    <div class="purpose-bar"
+                                         style={row.barStyle}>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </template>
+                    </template>
+
+                    <template if:false={purposeRows.length}>
+                        <p>No purpose data available.</p>
+                    </template>
+
+                </div>
+
+                <!-- VISITOR STATUS GRAPH -->
+                <div class="chart-section slds-m-top_large">
+
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                        Visitor Status Analysis
+                    </h2>
+
+                    <template for:each={statusRows} for:item="row">
+
+                        <div key={row.key} class="chart-row">
+
+                            <div class="chart-label">
+                                <span>{row.label}</span>
+                                <span>{row.count}</span>
+                            </div>
+
+                            <div class="bar-background">
+                                <div class="status-bar"
+                                     style={row.barStyle}>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+                <!-- PURPOSE DATA TABLE -->
+                <div class="slds-m-top_large">
+
+                    <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                        Visitors by Purpose Details
+                    </h2>
+
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Purpose</th>
+                                <th scope="col">Visitors</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={purposeRows} for:item="row">
+                                <tr key={row.key}>
+                                    <td>{row.purpose}</td>
+                                    <td>{row.count}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </template>
+
+            <!-- ERROR MESSAGE -->
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    Unable to load analytics. Check Apex access and field permissions.
+                </div>
+            </template>
+
+            <!-- REFRESH BUTTON -->
+            <div class="slds-m-top_medium">
+
+                <lightning-button
+                    label="Refresh Analytics"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    disabled={isLoading}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

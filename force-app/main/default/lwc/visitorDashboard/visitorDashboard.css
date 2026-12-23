@@ -1,0 +1,234 @@
+
+/* MAIN DASHBOARD */
+
+.dashboard-container {
+    background: #ffffff;
+}
+
+.dashboard-heading {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.dashboard-heading h2 {
+    color: #16325c;
+    font-weight: 700;
+}
+
+.action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* SUMMARY CARDS */
+
+.summary-card {
+    padding: 22px 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.13);
+}
+
+.summary-card p {
+    margin-top: 10px;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-card h2 {
+    margin-top: 5px;
+    color: #0176d3;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.registered-card {
+    border-top: 4px solid #0176d3;
+}
+
+.checked-in-card {
+    border-top: 4px solid #2e844a;
+}
+
+.checked-out-card {
+    border-top: 4px solid #706e6b;
+}
+
+.total-card {
+    border-top: 4px solid #5c6c7c;
+}
+
+/* EDIT FORM */
+
+.edit-panel {
+    padding: 22px;
+    background: #f7f9fc;
+    border: 1px solid #d8dde6;
+    border-radius: 12px;
+}
+
+.edit-panel h2 {
+    color: #16325c;
+    font-weight: 700;
+}
+
+/* VISITOR CARDS */
+
+.visitor-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-left: 5px solid #0176d3;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visitor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.visitor-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.visitor-card-header h3 {
+    color: #16325c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.visitor-information p {
+    margin-bottom: 9px;
+    color: #444444;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.visitor-information strong {
+    color: #16325c;
+}
+
+.visitor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* VISITOR DETAILS MODAL */
+
+.slds-modal__container {
+    max-width: 40rem;
+    width: 90%;
+}
+
+.slds-modal__header {
+    background: #0176d3;
+    color: #ffffff;
+    border-radius: 8px 8px 0 0;
+}
+
+.slds-modal__header h2 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.slds-modal__content {
+    background: #ffffff;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.visitor-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 5px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 14px;
+}
+
+.visitor-detail-row strong {
+    color: #16325c;
+    min-width: 130px;
+}
+
+.visitor-detail-row span {
+    color: #444444;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.slds-modal__footer {
+    background: #f3f3f3;
+    border-radius: 0 0 8px 8px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    padding: 40px 15px;
+    text-align: center;
+    background: #f8f9fb;
+    border: 1px dashed #c9c9c9;
+    border-radius: 12px;
+}
+
+.empty-state h2 {
+    color: #16325c;
+    font-weight: 700;
+}
+
+.empty-state p {
+    margin-top: 8px;
+    color: #666666;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 600px) {
+    .slds-modal__container {
+        width: 95%;
+    }
+
+    .visitor-detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .visitor-detail-row span {
+        text-align: left;
+    }
+
+    .visitor-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .visitor-card {
+        padding: 14px;
+    }
+
+    .summary-card {
+        padding: 15px 8px;
+    }
+}

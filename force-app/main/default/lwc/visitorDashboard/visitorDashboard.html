@@ -1,0 +1,384 @@
+
+<template>
+    <lightning-card title="Visitor Dashboard" icon-name="standard:people">
+        <div class="slds-p-around_medium dashboard-container">
+
+            <div class="dashboard-heading">
+                <div>
+                    <h2 class="slds-text-heading_large">Registered Visitors</h2>
+                    <p class="slds-text-color_weak">
+                        Manage, monitor and track visitor activities
+                    </p>
+                </div>
+            </div>
+
+            <!-- DASHBOARD ACTIONS -->
+            <div class="action-toolbar slds-m-vertical_medium">
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    variant="brand"
+                    disabled={isLoading}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Export CSV"
+                    icon-name="utility:download"
+                    onclick={handleExportCSV}
+                    variant="success"
+                    class="slds-m-left_small">
+                </lightning-button>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_large">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-input
+                        type="search"
+                        label="Search Visitors"
+                        placeholder="Search name, phone, email or purpose"
+                        value={searchKey}
+                        onchange={handleSearch}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-combobox
+                        label="Filter by Status"
+                        value={selectedStatus}
+                        options={statusOptions}
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_large">
+
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                    <div class="summary-card total-card">
+                        <lightning-icon icon-name="standard:people" size="large"></lightning-icon>
+                        <p>Total Visitors</p>
+                        <h2>{totalVisitors}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                    <div class="summary-card registered-card">
+                        <lightning-icon icon-name="utility:record" size="large"></lightning-icon>
+                        <p>Registered</p>
+                        <h2>{registeredCount}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                    <div class="summary-card checked-in-card">
+                        <lightning-icon icon-name="utility:check" size="large"></lightning-icon>
+                        <p>Checked In</p>
+                        <h2>{checkedInCount}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                    <div class="summary-card checked-out-card">
+                        <lightning-icon icon-name="utility:logout" size="large"></lightning-icon>
+                        <p>Checked Out</p>
+                        <h2>{checkedOutCount}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOADING -->
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading visitors"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <!-- ERROR -->
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- EDIT FORM -->
+            <template if:true={showEditForm}>
+                <section class="edit-panel slds-m-bottom_large">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                        Edit Visitor Details
+                    </h2>
+
+                    <lightning-input
+                        label="Visitor Name"
+                        value={editVisitorName}
+                        data-field="visitorName"
+                        onchange={handleEditChange}
+                        required>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="Phone Number"
+                        type="tel"
+                        value={editPhone}
+                        data-field="phone"
+                        onchange={handleEditChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="Email"
+                        type="email"
+                        value={editEmail}
+                        data-field="email"
+                        onchange={handleEditChange}>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Purpose"
+                        value={editPurpose}
+                        options={purposeOptions}
+                        data-field="purpose"
+                        onchange={handleEditChange}>
+                    </lightning-combobox>
+
+                    <lightning-input
+                        label="Person to Visit"
+                        value={editPersonToVisit}
+                        data-field="personToVisit"
+                        onchange={handleEditChange}>
+                    </lightning-input>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Save Changes"
+                            variant="brand"
+                            onclick={handleSaveEdit}
+                            disabled={isSaving}>
+                        </lightning-button>
+
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={handleCancelEdit}
+                            class="slds-m-left_small"
+                            disabled={isSaving}>
+                        </lightning-button>
+                    </div>
+                </section>
+            </template>
+
+            <!-- VISITOR DETAILS MODAL -->
+            <template if:true={showDetails}>
+                <section
+                    role="dialog"
+                    tabindex="-1"
+                    aria-modal="true"
+                    aria-labelledby="visitor-modal-heading"
+                    class="slds-modal slds-fade-in-open">
+
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                alternative-text="Close"
+                                title="Close"
+                                variant="bare-inverse"
+                                onclick={handleCloseDetails}
+                                class="slds-modal__close">
+                            </lightning-button-icon>
+
+                            <h2 id="visitor-modal-heading"
+                                class="slds-text-heading_medium">
+                                Visitor Details
+                            </h2>
+                            <p class="slds-m-top_x-small">
+                                Complete visitor information
+                            </p>
+                        </header>
+
+                        <div class="slds-modal__content slds-p-around_large">
+                            <div class="visitor-detail-row">
+                                <strong>Name</strong>
+                                <span>{selectedVisitorDetails.Name}</span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Phone</strong>
+                                <span>{selectedVisitorDetails.Phone_Number__c}</span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Email</strong>
+                                <span>{selectedVisitorDetails.Email__c}</span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Purpose</strong>
+                                <span>{selectedVisitorDetails.Purpose__c}</span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Person to Visit</strong>
+                                <span>{selectedVisitorDetails.Person_to_Visit__c}</span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Status</strong>
+                                <span>{selectedVisitorDetails.Status__c}</span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Check-In Time</strong>
+                                <span>
+                                    <lightning-formatted-date-time
+                                        value={selectedVisitorDetails.Check_In_Time__c}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </span>
+                            </div>
+                            <div class="visitor-detail-row">
+                                <strong>Check-Out Time</strong>
+                                <span>
+                                    <lightning-formatted-date-time
+                                        value={selectedVisitorDetails.Check_Out_Time__c}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </span>
+                            </div>
+                        </div>
+
+                        <footer class="slds-modal__footer">
+                            <lightning-button
+                                label="Close"
+                                variant="brand"
+                                onclick={handleCloseDetails}>
+                            </lightning-button>
+                        </footer>
+                    </div>
+                </section>
+
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+            <!-- VISITOR RECORDS -->
+            <template if:true={hasVisitors}>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Visitor Records ({visitors.length})
+                </h2>
+
+                <template for:each={visitors} for:item="visitor">
+                    <article key={visitor.Id} class="visitor-card slds-m-bottom_medium">
+
+                        <div class="visitor-card-header">
+                            <h3>{visitor.Name}</h3>
+                            <lightning-badge label={visitor.Status__c}></lightning-badge>
+                        </div>
+
+                        <div class="visitor-information">
+                            <p><strong>Phone:</strong> {visitor.Phone_Number__c}</p>
+                            <p><strong>Email:</strong> {visitor.Email__c}</p>
+                            <p><strong>Purpose:</strong> {visitor.Purpose__c}</p>
+                            <p><strong>Person to Visit:</strong> {visitor.Person_to_Visit__c}</p>
+
+                            <p>
+                                <strong>Check-In:</strong>
+                                <lightning-formatted-date-time
+                                    value={visitor.Check_In_Time__c}
+                                    year="numeric"
+                                    month="short"
+                                    day="2-digit"
+                                    hour="2-digit"
+                                    minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </p>
+
+                            <p>
+                                <strong>Check-Out:</strong>
+                                <lightning-formatted-date-time
+                                    value={visitor.Check_Out_Time__c}
+                                    year="numeric"
+                                    month="short"
+                                    day="2-digit"
+                                    hour="2-digit"
+                                    minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </p>
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div class="visitor-actions slds-m-top_medium">
+                            <lightning-button
+                                label="View Details"
+                                icon-name="utility:preview"
+                                variant="brand-outline"
+                                data-id={visitor.Id}
+                                onclick={handleViewDetails}>
+                            </lightning-button>
+
+                            <lightning-button
+                                label="Edit"
+                                icon-name="utility:edit"
+                                variant="neutral"
+                                data-id={visitor.Id}
+                                onclick={handleEdit}
+                                class="slds-m-left_x-small">
+                            </lightning-button>
+
+                            <lightning-button
+                                label="Delete"
+                                icon-name="utility:delete"
+                                variant="destructive"
+                                data-id={visitor.Id}
+                                onclick={handleDelete}
+                                class="slds-m-left_x-small">
+                            </lightning-button>
+
+                            <template if:true={visitor.showCheckIn}>
+                                <lightning-button
+                                    label="Check In"
+                                    icon-name="utility:check"
+                                    variant="brand"
+                                    data-id={visitor.Id}
+                                    onclick={handleCheckIn}
+                                    class="slds-m-left_x-small">
+                                </lightning-button>
+                            </template>
+
+                            <template if:true={visitor.showCheckOut}>
+                                <lightning-button
+                                    label="Check Out"
+                                    icon-name="utility:logout"
+                                    variant="destructive"
+                                    data-id={visitor.Id}
+                                    onclick={handleCheckOut}
+                                    class="slds-m-left_x-small">
+                                </lightning-button>
+                            </template>
+                        </div>
+                    </article>
+                </template>
+            </template>
+
+            <!-- EMPTY STATE -->
+            <template if:true={hasNoVisitors}>
+                <div class="empty-state slds-m-top_large">
+                    <lightning-icon
+                        icon-name="utility:search"
+                        size="large">
+                    </lightning-icon>
+                    <h2 class="slds-text-heading_medium slds-m-top_medium">
+                        No Visitors Found
+                    </h2>
+                    <p>Try changing your search or status filter.</p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+     <a data-id="csvDownload" class="slds-hide"></a>
+
+</template>
